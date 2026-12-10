@@ -43,3 +43,27 @@ body,
 .main-content {
   padding-bottom: 80px; /* adjust based on footer height */
 }
+
+/* Scrollbars in the dashboard's dark theme instead of the browser's default light grey. */
+:root {
+  color-scheme: dark;
+  scrollbar-color: rgba(249, 115, 22, 0.45) #0b1120; /* thumb: muted orange, track: page navy */
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.45);
+  border-radius: 8px;
+  border: 2px solid #0b1120;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.75);
+}
+::-webkit-scrollbar-corner {
+  background: #0b1120;
+}
