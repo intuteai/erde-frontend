@@ -18,7 +18,6 @@ import {
 } from "../lib/vehicleMarkerElement";
 import { smoothMarkerMove } from "../lib/smoothMarkerMove";
 import { useEventSourceWithBackoff } from "../lib/useEventSourceWithBackoff";
-import "../lib/mapLibreOverrides.css";
 
 // `??` (not `||`): production sets VITE_API_URL="" deliberately (same-origin)
 // so the build never bakes in a dev-only localhost URL — an empty string
@@ -406,7 +405,7 @@ export default function VehicleLiveTrack() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setStyleMode(styleMode === "map" ? "satellite" : "map")}
-              className="flex items-center gap-2 text-gray-300 hover:text-white rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              className="flex items-center gap-2 text-gray-300 hover:text-white rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500"
               title={styleMode === "map" ? "Switch to satellite" : "Switch to map"}
               aria-label={styleMode === "map" ? "Switch to satellite" : "Switch to map"}
             >
@@ -414,7 +413,7 @@ export default function VehicleLiveTrack() {
             </button>
             <button
               onClick={toggleFullscreen}
-              className="flex items-center gap-2 text-gray-300 hover:text-white rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              className="flex items-center gap-2 text-gray-300 hover:text-white rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500"
               title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
               aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
             >
@@ -428,7 +427,7 @@ export default function VehicleLiveTrack() {
         <div id="live-map" className="absolute inset-0" />
 
         {accessState === "checking" && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1000]">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-1000">
             <div className="flex items-center gap-3 bg-gray-900/90 text-gray-300 px-4 py-2 rounded-lg text-sm">
               <div className="w-4 h-4 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
               Checking access…
@@ -437,7 +436,7 @@ export default function VehicleLiveTrack() {
         )}
 
         {accessState === "denied" && (
-          <div className="absolute inset-0 flex items-center justify-center z-[1000] bg-gray-900/95">
+          <div className="absolute inset-0 flex items-center justify-center z-1000 bg-gray-900/95">
             <div className="text-center px-6 py-5 max-w-xs">
               <p className="text-gray-200 font-semibold mb-1">Access denied</p>
               <p className="text-gray-400 text-sm">You don't have access to this vehicle.</p>
@@ -446,7 +445,7 @@ export default function VehicleLiveTrack() {
         )}
 
         {accessState === "ok" && mapFailed && (
-          <div className="absolute inset-0 flex items-center justify-center z-[1000] bg-gray-900/95">
+          <div className="absolute inset-0 flex items-center justify-center z-1000 bg-gray-900/95">
             <div className="text-center px-6 py-5 max-w-xs">
               <p className="text-gray-200 font-semibold mb-1">Map unavailable</p>
               <p className="text-gray-400 text-sm">Having trouble loading the map. Retrying…</p>
@@ -456,7 +455,7 @@ export default function VehicleLiveTrack() {
 
         {accessState === "ok" && !mapFailed && (
           <>
-            <div className="absolute top-3 left-3 z-[1000] bg-gray-900/90 backdrop-blur-sm rounded-lg px-3 py-2 max-w-[220px]">
+            <div className="absolute top-3 left-3 z-1000 bg-gray-900/90 backdrop-blur-xs rounded-lg px-3 py-2 max-w-[220px]">
               <div className="font-bold text-sm truncate">
                 {vehicleInfo?.vehicle_reg_no || `Vehicle #${id}`}
               </div>
@@ -467,7 +466,7 @@ export default function VehicleLiveTrack() {
               )}
             </div>
 
-            <div className="absolute top-3 right-3 z-[1000] flex flex-col items-end gap-1.5">
+            <div className="absolute top-3 right-3 z-1000 flex flex-col items-end gap-1.5">
               {/* Solid dark backdrop (matching the identity card / stat strip)
                   instead of a low-opacity tinted background — a translucent
                   tint reads fine against a dark map but washes out to near-
@@ -475,50 +474,50 @@ export default function VehicleLiveTrack() {
                   carried by the text/border instead, so it stays legible on
                   any basemap style. */}
               {sseStatus === "reconnecting" ? (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-sm text-amber-400 border border-amber-500/50 text-xs font-semibold">
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-xs text-amber-400 border border-amber-500/50 text-xs font-semibold">
                   ⚠ Reconnecting…
                 </span>
               ) : isLive ? (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-sm text-emerald-300 border border-emerald-500/60 text-xs font-semibold">
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-xs text-emerald-300 border border-emerald-500/60 text-xs font-semibold">
                   <span className="animate-pulse">●</span>
                   <Wifi size={12} /> LIVE
                 </span>
               ) : isOffline ? (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-sm text-gray-400 border border-gray-600/60 text-xs font-semibold">
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-xs text-gray-400 border border-gray-600/60 text-xs font-semibold">
                   <WifiOff size={12} /> OFFLINE
                 </span>
               ) : age == null ? (
-                <span className="px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-sm text-gray-400 border border-gray-600/60 text-xs font-semibold">
+                <span className="px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-xs text-gray-400 border border-gray-600/60 text-xs font-semibold">
                   Waiting for signal…
                 </span>
               ) : (
-                <span className="px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-sm text-amber-400 border border-amber-500/50 text-xs font-semibold">
+                <span className="px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-xs text-amber-400 border border-amber-500/50 text-xs font-semibold">
                   Last seen {Math.round(age / 1000)}s ago
                 </span>
               )}
 
               {liveStats?.alarmCount > 0 && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-sm text-red-300 border border-red-500/60 text-xs font-semibold">
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/90 backdrop-blur-xs text-red-300 border border-red-500/60 text-xs font-semibold">
                   <AlertTriangle size={12} /> {liveStats.alarmCount} active alarm{liveStats.alarmCount === 1 ? "" : "s"}
                 </span>
               )}
             </div>
 
-            <div className="absolute bottom-4 left-4 z-[1000] flex gap-2">
-              <div className="bg-gray-900/90 backdrop-blur-sm rounded-lg px-3 py-2 text-center min-w-[64px]">
+            <div className="absolute bottom-4 left-4 z-1000 flex gap-2">
+              <div className="bg-gray-900/90 backdrop-blur-xs rounded-lg px-3 py-2 text-center min-w-[64px]">
                 <div className="text-gray-400 text-[10px]">SPEED</div>
                 <div className="font-bold text-sm">
                   {currentSpeed ?? "–"}<span className="text-[10px] text-gray-400"> km/h</span>
                 </div>
               </div>
-              <div className="bg-gray-900/90 backdrop-blur-sm rounded-lg px-3 py-2 text-center min-w-[64px]">
+              <div className="bg-gray-900/90 backdrop-blur-xs rounded-lg px-3 py-2 text-center min-w-[64px]">
                 <div className="text-gray-400 text-[10px]">BATTERY</div>
                 <div className="font-bold text-sm text-amber-400">
                   {liveStats?.soc_percent != null ? Math.round(liveStats.soc_percent) : "–"}<span className="text-[10px] text-gray-400">%</span>
                 </div>
               </div>
               {liveStats?.battery_status && (
-                <div className="bg-gray-900/90 backdrop-blur-sm rounded-lg px-3 py-2 text-center min-w-[72px]">
+                <div className="bg-gray-900/90 backdrop-blur-xs rounded-lg px-3 py-2 text-center min-w-[72px]">
                   <div className="text-gray-400 text-[10px]">STATUS</div>
                   <div className="font-bold text-xs text-blue-400 flex items-center justify-center gap-1">
                     {liveStats.battery_status === "Charging" && <Zap size={11} />}
@@ -551,22 +550,22 @@ export default function VehicleLiveTrack() {
                 });
               }
             }}
-            className={`absolute bottom-20 right-4 z-[1000] px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-lg ${
+            className={`absolute bottom-20 right-4 z-1000 px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-lg ${
               follow
-                ? 'bg-emerald-600/80 text-white backdrop-blur-sm'
-                : 'bg-white/90 text-gray-800 hover:bg-white backdrop-blur-sm'
+                ? 'bg-emerald-600/80 text-white backdrop-blur-xs'
+                : 'bg-white/90 text-gray-800 hover:bg-white backdrop-blur-xs'
             }`}
           >
             {follow ? '📍 Following' : 'Recenter'}
           </button>
         )}
 
-        <div className="absolute bottom-4 right-4 z-[1000]">
+        <div className="absolute bottom-4 right-4 z-1000">
           <a
             href="https://www.intute.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="block bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 text-orange-500 font-semibold hover:text-orange-600 transition-colors duration-200 shadow-lg text-sm"
+            className="block bg-white/90 backdrop-blur-xs rounded-lg px-3 py-2 text-orange-500 font-semibold hover:text-orange-600 transition-colors duration-200 shadow-lg text-sm"
           >
             Intute.ai
           </a>

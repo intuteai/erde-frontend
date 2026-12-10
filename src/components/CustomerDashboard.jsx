@@ -260,11 +260,11 @@ export default function CustomerDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-950 to-black text-white px-6 py-12">
+    <div className="min-h-screen bg-linear-to-b from-gray-900 via-gray-950 to-black text-white px-6 py-12">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10">
-          <h1 className="text-5xl font-extrabold bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 bg-clip-text text-transparent">
+          <h1 className="text-5xl font-extrabold bg-linear-to-r from-orange-400 via-red-500 to-pink-500 bg-clip-text text-transparent">
             My Vehicles
           </h1>
           <p className="mt-3 text-orange-200/70 text-lg">
@@ -284,7 +284,7 @@ export default function CustomerDashboard() {
                 setPage(1);
               }}
               placeholder="Search by vehicle type or registration number..."
-              className="w-full pl-12 pr-6 py-4 rounded-2xl bg-gray-800/50 border border-orange-500/30 focus:border-orange-500 focus:outline-none text-white placeholder-orange-300/50 transition"
+              className="w-full pl-12 pr-6 py-4 rounded-2xl bg-gray-800/50 border border-orange-500/30 focus:border-orange-500 focus:outline-hidden text-white placeholder-orange-300/50 transition"
             />
           </div>
 
@@ -300,7 +300,7 @@ export default function CustomerDashboard() {
         {/* Error Alert */}
         {error && (
           <div className="mb-6 p-4 bg-red-900/30 border border-red-500/50 rounded-2xl flex items-center gap-3">
-            <AlertCircle className="w-6 h-6 text-red-400 flex-shrink-0" />
+            <AlertCircle className="w-6 h-6 text-red-400 shrink-0" />
             <span className="text-red-200">{error}</span>
           </div>
         )}
@@ -322,10 +322,10 @@ export default function CustomerDashboard() {
         )}
 
         {/* Table */}
-        <div className="rounded-2xl overflow-hidden border border-orange-500/20 bg-gray-800/30 backdrop-blur">
+        <div className="rounded-2xl overflow-hidden border border-orange-500/20 bg-gray-800/30 backdrop-blur-sm">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gradient-to-r from-black/60 to-black/40">
+              <thead className="bg-linear-to-r from-black/60 to-black/40">
                 <tr>
                   {columns.map((col) => (
                     <th
@@ -384,7 +384,7 @@ export default function CustomerDashboard() {
                       tabIndex={0}
                       role="button"
                       aria-label={`Open ${row.vehicleNo} details`}
-                      className="hover:bg-orange-500/5 transition cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset"
+                      className="hover:bg-orange-500/5 transition cursor-pointer group focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset"
                     >
                       {/* S.No matches Admin Dashboard: global across pages */}
                       <td className="px-6 py-5 text-sm">

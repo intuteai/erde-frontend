@@ -140,7 +140,7 @@ function ModernBatteryAnalytics() {
 
   return (
     <div className="space-y-8 pb-8">
-      <h2 className="text-2xl font-bold text-center bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
+      <h2 className="text-2xl font-bold text-center bg-linear-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
         Battery Analytics
       </h2>
 
@@ -150,7 +150,7 @@ function ModernBatteryAnalytics() {
           type="date"
           value={selectedDate}
           onChange={e => setSelectedDate(e.target.value)}
-          className="bg-gray-900/80 border border-orange-500/40 text-orange-200 rounded-lg px-4 py-2 focus:border-orange-500 focus:outline-none transition"
+          className="bg-gray-900/80 border border-orange-500/40 text-orange-200 rounded-lg px-4 py-2 focus:border-orange-500 focus:outline-hidden transition"
         />
         {selectedDate && (
           <button
@@ -409,7 +409,7 @@ function LegacyBatteryAnalytics() {
 
   return (
     <div className="space-y-8 pb-8">
-      <h2 className="text-2xl font-bold text-center bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
+      <h2 className="text-2xl font-bold text-center bg-linear-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
         Battery Analytics
       </h2>
 
@@ -419,7 +419,7 @@ function LegacyBatteryAnalytics() {
           type="date"
           value={selectedDate}
           onChange={e => setSelectedDate(e.target.value)}
-          className="bg-gray-900/80 border border-orange-500/40 text-orange-200 rounded-lg px-4 py-2 focus:border-orange-500 focus:outline-none transition"
+          className="bg-gray-900/80 border border-orange-500/40 text-orange-200 rounded-lg px-4 py-2 focus:border-orange-500 focus:outline-hidden transition"
         />
         {selectedDate && (
           <button
@@ -561,7 +561,7 @@ function LegacyBatteryAnalytics() {
 
 function LegacySection({ title, children }) {
   return (
-    <div className="border border-orange-500/30 p-6 rounded-xl bg-gradient-to-br from-gray-900/90 to-black/80 backdrop-blur-sm shadow-lg">
+    <div className="border border-orange-500/30 p-6 rounded-xl bg-linear-to-br from-gray-900/90 to-black/80 backdrop-blur-xs shadow-lg">
       <h3 className="font-bold text-orange-400 mb-5 text-lg border-b border-orange-500/20 pb-3">{title}</h3>
       <div className="space-y-3">{children}</div>
     </div>
@@ -606,7 +606,7 @@ function LegacyStat({ label, value, unit, warn, danger }) {
 
 function LegacyChartCard({ title, children }) {
   return (
-    <div className="border border-orange-500/30 rounded-xl p-5 bg-gradient-to-br from-gray-900/90 to-black/80 backdrop-blur-sm shadow-lg">
+    <div className="border border-orange-500/30 rounded-xl p-5 bg-linear-to-br from-gray-900/90 to-black/80 backdrop-blur-xs shadow-lg">
       <h3 className="text-orange-400 font-bold mb-4 text-center text-base">{title}</h3>
       <div className="flex justify-center bg-black/30 rounded-lg p-4">
         {children}

@@ -169,10 +169,10 @@ export default function HMIMaster() {
 
   /* ===================== UI ===================== */
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
+    <div className="min-h-screen bg-linear-to-b from-gray-900 to-black text-white">
       <div className="max-w-7xl mx-auto px-6 py-10 space-y-8">
         <div className="text-center">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
+          <h1 className="text-5xl font-bold bg-linear-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
             HMI Master
           </h1>
           <p className="text-orange-300">Human–Machine Interfaces (IMEI Tracked)</p>
@@ -197,7 +197,7 @@ export default function HMIMaster() {
           </button>
           <button
             onClick={openNew}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold flex gap-2"
+            className="px-6 py-3 rounded-xl bg-linear-to-r from-orange-500 to-red-500 font-bold flex gap-2"
           >
             <Plus className="w-5 h-5" /> Add HMI
           </button>
@@ -241,13 +241,13 @@ export default function HMIMaster() {
                     <td className="px-6 py-4">
                       <button
                         onClick={() => openEdit(r)}
-                        className="p-2 hover:bg-orange-500/20 rounded"
+                        className="p-2 hover:bg-orange-500/20 rounded-sm"
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => removeRow(r.hmi_id)}
-                        className="p-2 hover:bg-red-500/20 rounded ml-2"
+                        className="p-2 hover:bg-red-500/20 rounded-sm ml-2"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -302,7 +302,7 @@ export default function HMIMaster() {
                 </button>
                 <button
                   onClick={saveForm}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold"
+                  className="px-6 py-3 rounded-xl bg-linear-to-r from-orange-500 to-red-500 font-bold"
                 >
                   Save
                 </button>

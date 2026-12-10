@@ -570,7 +570,7 @@ export default function DatabaseLogs() {
   /* ========================= RENDER ========================= */
   return (
     <div className="space-y-6 pb-8">
-      <h2 className="text-2xl font-bold text-center bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
+      <h2 className="text-2xl font-bold text-center bg-linear-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
         Raw Telemetry Logs
       </h2>
 
@@ -586,7 +586,7 @@ export default function DatabaseLogs() {
               value={selectedDate}
               max={todayStr}
               onChange={e => setSelectedDate(e.target.value)}
-              className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-none transition"
+              className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-hidden transition"
             />
           </div>
 
@@ -595,7 +595,7 @@ export default function DatabaseLogs() {
             <select
               value={exportMode}
               onChange={e => setExportMode(e.target.value)}
-              className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-none transition"
+              className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-hidden transition"
             >
               <option value="today">Today</option>
               <option value="custom">Custom Range</option>
@@ -613,7 +613,7 @@ export default function DatabaseLogs() {
                 value={customStart}
                 max={customEnd}
                 onChange={e => setCustomStart(e.target.value)}
-                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-none transition"
+                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-hidden transition"
               />
             </div>
             <div className="flex items-center gap-3">
@@ -624,7 +624,7 @@ export default function DatabaseLogs() {
                 min={customStart}
                 max={todayStr}
                 onChange={e => setCustomEnd(e.target.value)}
-                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-none transition"
+                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-hidden transition"
               />
             </div>
           </div>
@@ -636,7 +636,7 @@ export default function DatabaseLogs() {
             <button
               onClick={exportData}
               disabled={exporting || loading}
-              className="px-10 py-4 bg-gradient-to-r from-emerald-600 to-green-600 text-white rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl disabled:opacity-60 disabled:cursor-not-allowed transition flex items-center gap-3"
+              className="px-10 py-4 bg-linear-to-r from-emerald-600 to-green-600 text-white rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl disabled:opacity-60 disabled:cursor-not-allowed transition flex items-center gap-3"
             >
               {exporting ? (
                 <>
@@ -683,11 +683,11 @@ export default function DatabaseLogs() {
               </div>
               <div className="w-full bg-gray-700 rounded-full h-4 overflow-hidden shadow-inner">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-500 to-green-500 transition-all duration-300 ease-out flex items-center justify-end pr-2"
+                  className="h-full bg-linear-to-r from-emerald-500 to-green-500 transition-all duration-300 ease-out flex items-center justify-end pr-2"
                   style={{ width: `${exportProgress}%` }}
                 >
                   {exportProgress > 12 && (
-                    <span className="text-xs font-bold text-white drop-shadow">
+                    <span className="text-xs font-bold text-white drop-shadow-sm">
                       {exportProgress.toFixed(0)}%
                     </span>
                   )}
@@ -716,13 +716,13 @@ export default function DatabaseLogs() {
             <div className="flex gap-2">
               <button
                 onClick={selectAllCols}
-                className="text-xs px-4 py-1.5 bg-orange-500/20 border border-orange-500/40 rounded hover:bg-orange-500/30 transition"
+                className="text-xs px-4 py-1.5 bg-orange-500/20 border border-orange-500/40 rounded-sm hover:bg-orange-500/30 transition"
               >
                 Select All
               </button>
               <button
                 onClick={deselectAllCols}
-                className="text-xs px-4 py-1.5 bg-gray-800/50 border border-orange-500/30 rounded hover:bg-gray-700/50 transition"
+                className="text-xs px-4 py-1.5 bg-gray-800/50 border border-orange-500/30 rounded-sm hover:bg-gray-700/50 transition"
               >
                 Clear
               </button>
@@ -744,7 +744,7 @@ export default function DatabaseLogs() {
                       checked={allSelected}
                       ref={el => { if (el) el.indeterminate = anySelected && !allSelected; }}
                       onChange={() => toggleGroup(group.keys, !allSelected)}
-                      className="w-4 h-4 accent-orange-500 rounded flex-shrink-0"
+                      className="w-4 h-4 accent-orange-500 rounded-sm shrink-0"
                     />
                     <span className="text-xs font-semibold text-orange-400 uppercase tracking-wider">
                       {group.label}
@@ -766,7 +766,7 @@ export default function DatabaseLogs() {
                           type="checkbox"
                           checked={selectedCols.has(col.key)}
                           onChange={() => toggleCol(col.key)}
-                          className="w-4 h-4 accent-orange-500 rounded flex-shrink-0"
+                          className="w-4 h-4 accent-orange-500 rounded-sm shrink-0"
                         />
                         <span className="truncate">{col.label}</span>
                       </label>

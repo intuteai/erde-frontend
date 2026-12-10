@@ -120,7 +120,7 @@ function Header({ user, onLogout }) {
   return (
     <>
       {/* HEADER BAR */}
-      <header className="bg-gradient-to-r from-gray-900 via-gray-800 to-black text-white shadow-2xl sticky top-0 z-20 border-b-2 border-orange-500/30">
+      <header className="bg-linear-to-r from-gray-900 via-gray-800 to-black text-white shadow-2xl sticky top-0 z-20 border-b-2 border-orange-500/30">
         <div className="max-w-[1200px] mx-auto flex items-center justify-between p-4 relative">
           {showSidebar && (
             <button
@@ -146,7 +146,7 @@ function Header({ user, onLogout }) {
 
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 rounded-xl text-white font-medium transition-all shadow-lg hover:shadow-xl"
+              className="flex items-center gap-2 px-5 py-2.5 bg-linear-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 rounded-xl text-white font-medium transition-all shadow-lg hover:shadow-xl"
             >
               <Power className="w-4 h-4" />
               <span className="hidden sm:inline">Logout</span>
@@ -159,7 +159,7 @@ function Header({ user, onLogout }) {
       {showSidebar && (
         <>
           <div
-            className={`fixed top-0 left-0 h-full w-72 bg-gradient-to-b from-gray-900 via-gray-800 to-black text-white transform ${
+            className={`fixed top-0 left-0 h-full w-72 bg-linear-to-b from-gray-900 via-gray-800 to-black text-white transform ${
               isSidebarOpen ? "translate-x-0" : "-translate-x-full"
             } transition-transform duration-300 ease-in-out z-30 shadow-2xl border-r-2 border-orange-500/30`}
           >
@@ -293,7 +293,7 @@ function Header({ user, onLogout }) {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   required
-                  className="w-full px-4 py-3 pr-12 bg-gray-800 border border-orange-500/30 rounded-lg text-white focus:border-orange-400 outline-none transition"
+                  className="w-full px-4 py-3 pr-12 bg-gray-800 border border-orange-500/30 rounded-lg text-white focus:border-orange-400 outline-hidden transition"
                 />
                 <button
                   type="button"
@@ -314,7 +314,7 @@ function Header({ user, onLogout }) {
                   onChange={(e) => setNewPassword(e.target.value)}
                   required
                   minLength="8"
-                  className="w-full px-4 py-3 pr-12 bg-gray-800 border border-orange-500/30 rounded-lg text-white focus:border-orange-400 outline-none transition"
+                  className="w-full px-4 py-3 pr-12 bg-gray-800 border border-orange-500/30 rounded-lg text-white focus:border-orange-400 outline-hidden transition"
                 />
                 <button
                   type="button"
@@ -334,7 +334,7 @@ function Header({ user, onLogout }) {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
-                  className="w-full px-4 py-3 pr-12 bg-gray-800 border border-orange-500/30 rounded-lg text-white focus:border-orange-400 outline-none transition"
+                  className="w-full px-4 py-3 pr-12 bg-gray-800 border border-orange-500/30 rounded-lg text-white focus:border-orange-400 outline-hidden transition"
                 />
                 <button
                   type="button"
@@ -366,7 +366,7 @@ function Header({ user, onLogout }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 rounded-xl font-bold text-white disabled:opacity-60 transition"
+                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-linear-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 rounded-xl font-bold text-white disabled:opacity-60 transition"
                 >
                   {loading ? (
                     <>

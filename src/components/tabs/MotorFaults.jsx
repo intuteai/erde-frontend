@@ -151,7 +151,7 @@ export default function MotorFaults() {
   return (
     <div className="space-y-6 pb-8">
       {/* ===== TITLE ===== */}
-      <h2 className="text-2xl font-bold text-center bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
+      <h2 className="text-2xl font-bold text-center bg-linear-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
         Fault History
       </h2>
 
@@ -162,7 +162,7 @@ export default function MotorFaults() {
           type="date"
           value={selectedDate}
           onChange={(e) => setSelectedDate(e.target.value)}
-          className="bg-gray-900/80 border border-orange-500/40 text-orange-200 rounded-lg px-4 py-2 focus:border-orange-500 focus:outline-none transition"
+          className="bg-gray-900/80 border border-orange-500/40 text-orange-200 rounded-lg px-4 py-2 focus:border-orange-500 focus:outline-hidden transition"
         />
         {selectedDate && (
           <button
@@ -175,7 +175,7 @@ export default function MotorFaults() {
       </div>
 
       {/* ===== FAULT TYPE FILTER BUTTONS ===== */}
-      <div className="bg-gradient-to-br from-gray-900/90 to-black/80 border border-orange-500/30 rounded-xl p-5 shadow-lg">
+      <div className="bg-linear-to-br from-gray-900/90 to-black/80 border border-orange-500/30 rounded-xl p-5 shadow-lg">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           <button
             onClick={() => setSelectedCodes(new Set())}
@@ -205,7 +205,7 @@ export default function MotorFaults() {
             >
               <div className="flex items-center justify-between">
                 <span className="text-left">{pretty(code)}</span>
-                <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-orange-600/40 border border-orange-500/60 flex-shrink-0">
+                <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-orange-600/40 border border-orange-500/60 shrink-0">
                   {counts.get(code) || 0}
                 </span>
               </div>
@@ -215,7 +215,7 @@ export default function MotorFaults() {
       </div>
 
       {/* ===== FAULT LOG TABLE ===== */}
-      <div className="bg-gradient-to-br from-gray-900/90 to-black/80 rounded-xl border border-orange-500/30 overflow-hidden shadow-lg">
+      <div className="bg-linear-to-br from-gray-900/90 to-black/80 rounded-xl border border-orange-500/30 overflow-hidden shadow-lg">
         {/* Header */}
         <div className="px-6 py-4 bg-gray-900/60 border-b border-orange-500/20 flex justify-between items-center">
           <div className="text-orange-300 font-medium">
@@ -226,7 +226,7 @@ export default function MotorFaults() {
 
           <button
             onClick={exportCSV}
-            className="px-5 py-2 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-lg font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all text-sm"
+            className="px-5 py-2 bg-linear-to-r from-orange-600 to-red-600 text-white rounded-lg font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all text-sm"
           >
             Export CSV
           </button>

@@ -173,7 +173,7 @@ export default function DatabaseModuleExport() {
   /* ========================= RENDER ========================= */
   return (
     <div className="space-y-6 pb-8 max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold text-center bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
+      <h2 className="text-2xl font-bold text-center bg-linear-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
         Module Data Export
       </h2>
 
@@ -188,7 +188,7 @@ export default function DatabaseModuleExport() {
               value={exportMode}
               onChange={(e) => setExportMode(e.target.value)}
               disabled={exporting}
-              className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-none transition disabled:opacity-50"
+              className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-hidden transition disabled:opacity-50"
             >
               <option value="today">Today</option>
               <option value="custom">Custom Range</option>
@@ -206,7 +206,7 @@ export default function DatabaseModuleExport() {
                 max={customEnd}
                 onChange={(e) => setCustomStart(e.target.value)}
                 disabled={exporting}
-                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-none transition disabled:opacity-50"
+                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-hidden transition disabled:opacity-50"
               />
             </div>
             <div className="flex items-center gap-3">
@@ -218,7 +218,7 @@ export default function DatabaseModuleExport() {
                 max={todayStr}
                 onChange={(e) => setCustomEnd(e.target.value)}
                 disabled={exporting}
-                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-none transition disabled:opacity-50"
+                className="px-4 py-2 bg-gray-800 border border-orange-500/50 rounded-lg text-orange-200 focus:border-orange-400 outline-hidden transition disabled:opacity-50"
               />
             </div>
           </div>
@@ -229,7 +229,7 @@ export default function DatabaseModuleExport() {
           <button
             onClick={() => downloadCsv("cells")}
             disabled={exporting}
-            className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold shadow-xl hover:shadow-2xl disabled:opacity-60 transition flex items-center justify-center gap-3"
+            className="px-8 py-4 bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold shadow-xl hover:shadow-2xl disabled:opacity-60 transition flex items-center justify-center gap-3"
           >
             {exporting && exportType === 'cells' ? (
               <>
@@ -259,7 +259,7 @@ export default function DatabaseModuleExport() {
           <button
             onClick={() => downloadCsv("temps")}
             disabled={exporting}
-            className="px-8 py-4 bg-gradient-to-r from-emerald-600 to-green-600 text-white rounded-xl font-bold shadow-xl hover:shadow-2xl disabled:opacity-60 transition flex items-center justify-center gap-3"
+            className="px-8 py-4 bg-linear-to-r from-emerald-600 to-green-600 text-white rounded-xl font-bold shadow-xl hover:shadow-2xl disabled:opacity-60 transition flex items-center justify-center gap-3"
           >
             {exporting && exportType === 'temps' ? (
               <>
@@ -301,13 +301,13 @@ export default function DatabaseModuleExport() {
               <div
                 className={`h-full transition-all duration-300 ease-out flex items-center justify-end pr-2 ${
                   exportType === 'cells' 
-                    ? 'bg-gradient-to-r from-blue-500 to-indigo-500'
-                    : 'bg-gradient-to-r from-emerald-500 to-green-500'
+                    ? 'bg-linear-to-r from-blue-500 to-indigo-500'
+                    : 'bg-linear-to-r from-emerald-500 to-green-500'
                 }`}
                 style={{ width: `${exportProgress}%` }}
               >
                 {exportProgress > 10 && (
-                  <span className="text-xs font-bold text-white drop-shadow">
+                  <span className="text-xs font-bold text-white drop-shadow-sm">
                     {exportProgress.toFixed(0)}%
                   </span>
                 )}

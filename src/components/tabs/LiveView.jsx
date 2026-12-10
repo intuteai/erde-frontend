@@ -252,7 +252,7 @@ export default function LiveView() {
 
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-center bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
+        <h1 className="text-2xl font-bold text-center bg-linear-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-3">
           Live Vehicle Data
         </h1>
         <div className="flex items-center justify-between">
@@ -635,12 +635,12 @@ export default function LiveView() {
 
       {/* =============== TEMPERATURE SENSORS MODAL =============== */}
       {showTempModal && (
-        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowTempModal(false)}>
-          <div className="bg-gradient-to-br from-gray-900 via-gray-900 to-orange-950/30 rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden border border-orange-500/40 shadow-2xl shadow-orange-500/20" onClick={(e) => e.stopPropagation()}>
-            <div className="relative px-6 py-5 bg-gradient-to-r from-orange-900/40 via-gray-800/70 to-amber-900/40 border-b border-orange-500/30">
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xs flex items-center justify-center p-4" onClick={() => setShowTempModal(false)}>
+          <div className="bg-linear-to-br from-gray-900 via-gray-900 to-orange-950/30 rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden border border-orange-500/40 shadow-2xl shadow-orange-500/20" onClick={(e) => e.stopPropagation()}>
+            <div className="relative px-6 py-5 bg-linear-to-r from-orange-900/40 via-gray-800/70 to-amber-900/40 border-b border-orange-500/30">
               <div className="flex justify-between items-start">
                 <div>
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-300 via-orange-400 to-amber-400 bg-clip-text text-transparent">Temperature Sensors</h2>
+                  <h2 className="text-3xl font-bold bg-linear-to-r from-orange-300 via-orange-400 to-amber-400 bg-clip-text text-transparent">Temperature Sensors</h2>
                   <p className="text-sm text-gray-400 mt-1 flex items-center gap-2">
                     <span className="inline-block w-2 h-2 bg-orange-400 rounded-full animate-pulse" />
                     {(live.temp_modules?.length ?? 0)} Modules
@@ -649,7 +649,7 @@ export default function LiveView() {
                 <button onClick={() => setShowTempModal(false)} className="text-gray-400 hover:text-white hover:rotate-90 transition-all duration-300 text-3xl leading-none">✕</button>
               </div>
             </div>
-            <div className="p-4 bg-gradient-to-b from-gray-800/60 to-gray-800/30 border-b border-orange-500/20">
+            <div className="p-4 bg-linear-to-b from-gray-800/60 to-gray-800/30 border-b border-orange-500/20">
               <div className="flex flex-wrap gap-3 justify-center mb-3">
                 {[["Max", tempPackStats.max_c], ["Avg", tempPackStats.avg_c], ["Min", tempPackStats.min_c]].map(([label, val]) => (
                   <div key={label} className="px-4 py-2 rounded-lg border-2 bg-gray-800/80" style={{ borderColor: tempColor(val) }}>
@@ -668,10 +668,10 @@ export default function LiveView() {
                     <div className="flex justify-between items-center mb-3 flex-wrap gap-2">
                       <h3 className="text-base font-bold text-orange-300">Module {i + 1}</h3>
                       <div className="flex gap-2 text-xs flex-wrap">
-                        <span className="px-2.5 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/30">Min: {fmt1(ms.min_c)}°C</span>
-                        <span className="px-2.5 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/30">Max: {fmt1(ms.max_c)}°C</span>
+                        <span className="px-2.5 py-1 rounded-sm bg-green-500/10 text-green-400 border border-green-500/30">Min: {fmt1(ms.min_c)}°C</span>
+                        <span className="px-2.5 py-1 rounded-sm bg-red-500/10 text-red-400 border border-red-500/30">Max: {fmt1(ms.max_c)}°C</span>
                         {ms.status && (
-                          <span className={`px-3 py-1 rounded text-xs font-medium ${ms.status === "CRITICAL" ? "bg-red-600/30 text-red-300 border border-red-500/40" : ms.status === "WARN" ? "bg-yellow-600/30 text-yellow-300 border border-yellow-500/40" : "bg-green-600/30 text-green-300 border border-green-500/40"}`}>
+                          <span className={`px-3 py-1 rounded-sm text-xs font-medium ${ms.status === "CRITICAL" ? "bg-red-600/30 text-red-300 border border-red-500/40" : ms.status === "WARN" ? "bg-yellow-600/30 text-yellow-300 border border-yellow-500/40" : "bg-green-600/30 text-green-300 border border-green-500/40"}`}>
                             {ms.status}
                           </span>
                         )}
@@ -697,11 +697,11 @@ export default function LiveView() {
 
       {/* =============== CELL VOLTAGES MODAL =============== */}
       {showVoltageModal && (
-        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowVoltageModal(false)}>
-          <div className="bg-gradient-to-br from-gray-900 via-gray-900 to-emerald-950/30 rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden border border-emerald-500/40 shadow-2xl shadow-emerald-500/20" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 bg-gradient-to-r from-emerald-900/40 via-gray-800/70 to-teal-900/40 border-b border-emerald-500/30 flex justify-between items-start">
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xs flex items-center justify-center p-4" onClick={() => setShowVoltageModal(false)}>
+          <div className="bg-linear-to-br from-gray-900 via-gray-900 to-emerald-950/30 rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden border border-emerald-500/40 shadow-2xl shadow-emerald-500/20" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 bg-linear-to-r from-emerald-900/40 via-gray-800/70 to-teal-900/40 border-b border-emerald-500/30 flex justify-between items-start">
               <div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-400 bg-clip-text text-transparent">Cell Voltages</h2>
+                <h2 className="text-3xl font-bold bg-linear-to-r from-emerald-300 via-emerald-400 to-teal-400 bg-clip-text text-transparent">Cell Voltages</h2>
                 <p className="text-sm text-gray-400 mt-1 flex items-center gap-2">
                   <span className="inline-block w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
                   {(live.cell_modules?.length ?? 0)} Modules
@@ -709,7 +709,7 @@ export default function LiveView() {
               </div>
               <button onClick={() => setShowVoltageModal(false)} className="text-gray-400 hover:text-white hover:rotate-90 transition-all duration-300 text-3xl leading-none">✕</button>
             </div>
-            <div className="p-4 bg-gradient-to-b from-gray-800/60 to-gray-800/30 border-b border-emerald-500/20">
+            <div className="p-4 bg-linear-to-b from-gray-800/60 to-gray-800/30 border-b border-emerald-500/20">
               <div className="flex flex-wrap gap-3 justify-center mb-3">
                 <div className="px-4 py-2 rounded-lg border-2 border-red-500 bg-gray-800/80"><div className="text-xs text-gray-400">Max</div><div className="text-lg font-bold text-red-400">{fmt3(voltagePackStats.max_v)}V</div></div>
                 <div className="px-4 py-2 rounded-lg border-2 border-yellow-400 bg-gray-800/80"><div className="text-xs text-gray-400">Avg</div><div className="text-lg font-bold text-yellow-400">{fmt3(voltagePackStats.avg_v)}V</div></div>
@@ -725,8 +725,8 @@ export default function LiveView() {
                     <div className="flex justify-between items-center mb-3 flex-wrap gap-2">
                       <h3 className="text-base font-bold text-emerald-300">Module {i + 1}</h3>
                       <div className="flex gap-2 text-xs">
-                        <span className="px-2.5 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/30">Min: {fmt3(ms.min_v)}V</span>
-                        <span className="px-2.5 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/30">Max: {fmt3(ms.max_v)}V</span>
+                        <span className="px-2.5 py-1 rounded-sm bg-green-500/10 text-green-400 border border-green-500/30">Min: {fmt3(ms.min_v)}V</span>
+                        <span className="px-2.5 py-1 rounded-sm bg-red-500/10 text-red-400 border border-red-500/30">Max: {fmt3(ms.max_v)}V</span>
                       </div>
                     </div>
                     <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-1.5">
@@ -749,11 +749,11 @@ export default function LiveView() {
 
       {/* =============== STRING VOLTAGES MODAL =============== */}
       {showStringVoltModal && (
-        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowStringVoltModal(false)}>
-          <div className="bg-gradient-to-br from-gray-900 via-gray-900 to-purple-950/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden border border-purple-500/40 shadow-2xl shadow-purple-500/20" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 bg-gradient-to-r from-purple-900/40 via-gray-800/70 to-violet-900/40 border-b border-purple-500/30 flex justify-between items-start">
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xs flex items-center justify-center p-4" onClick={() => setShowStringVoltModal(false)}>
+          <div className="bg-linear-to-br from-gray-900 via-gray-900 to-purple-950/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden border border-purple-500/40 shadow-2xl shadow-purple-500/20" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 bg-linear-to-r from-purple-900/40 via-gray-800/70 to-violet-900/40 border-b border-purple-500/30 flex justify-between items-start">
               <div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-300 via-purple-400 to-violet-400 bg-clip-text text-transparent">String Voltages</h2>
+                <h2 className="text-3xl font-bold bg-linear-to-r from-purple-300 via-purple-400 to-violet-400 bg-clip-text text-transparent">String Voltages</h2>
                 <p className="text-sm text-gray-400 mt-1">{stringVoltageStats.length} Strings</p>
               </div>
               <button onClick={() => setShowStringVoltModal(false)} className="text-gray-400 hover:text-white hover:rotate-90 transition-all duration-300 text-3xl leading-none">✕</button>
@@ -801,11 +801,11 @@ export default function LiveView() {
 
       {/* =============== STRING TEMPERATURES MODAL =============== */}
       {showStringTempModal && (
-        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowStringTempModal(false)}>
-          <div className="bg-gradient-to-br from-gray-900 via-gray-900 to-cyan-950/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden border border-cyan-500/40 shadow-2xl shadow-cyan-500/20" onClick={(e) => e.stopPropagation()}>
-            <div className="px-6 py-5 bg-gradient-to-r from-cyan-900/40 via-gray-800/70 to-teal-900/40 border-b border-cyan-500/30 flex justify-between items-start">
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xs flex items-center justify-center p-4" onClick={() => setShowStringTempModal(false)}>
+          <div className="bg-linear-to-br from-gray-900 via-gray-900 to-cyan-950/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden border border-cyan-500/40 shadow-2xl shadow-cyan-500/20" onClick={(e) => e.stopPropagation()}>
+            <div className="px-6 py-5 bg-linear-to-r from-cyan-900/40 via-gray-800/70 to-teal-900/40 border-b border-cyan-500/30 flex justify-between items-start">
               <div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-cyan-300 via-cyan-400 to-teal-400 bg-clip-text text-transparent">String Temperatures</h2>
+                <h2 className="text-3xl font-bold bg-linear-to-r from-cyan-300 via-cyan-400 to-teal-400 bg-clip-text text-transparent">String Temperatures</h2>
                 <p className="text-sm text-gray-400 mt-1">{stringTempStats.length} Strings</p>
               </div>
               <button onClick={() => setShowStringTempModal(false)} className="text-gray-400 hover:text-white hover:rotate-90 transition-all duration-300 text-3xl leading-none">✕</button>

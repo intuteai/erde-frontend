@@ -183,12 +183,12 @@ export default function CustomerMaster() {
 
   /* ================= UI ================= */
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white px-6 py-10">
+    <div className="min-h-screen bg-linear-to-b from-gray-900 to-black text-white px-6 py-10">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* HEADER */}
         <div className="text-center">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
+          <h1 className="text-5xl font-bold bg-linear-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
             Customer Master Database
           </h1>
           <p className="mt-2 text-orange-200/70">
@@ -218,7 +218,7 @@ export default function CustomerMaster() {
 
             <button
               onClick={startAdd}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-linear-to-r from-orange-500 to-red-500 font-bold flex items-center gap-2"
             >
               <Plus className="w-5 h-5" /> Add Customer
             </button>
@@ -309,7 +309,7 @@ export default function CustomerMaster() {
                 Cancel
               </button>
               <button onClick={saveEdit}
-                className="px-6 py-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl font-bold">
+                className="px-6 py-2 bg-linear-to-r from-orange-500 to-red-500 rounded-xl font-bold">
                 Save
               </button>
             </div>

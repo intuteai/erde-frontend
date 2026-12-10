@@ -181,7 +181,7 @@ export function TrendChart({
 
 export function ChartCard({ title, subtitle, children }) {
   return (
-    <div className="border border-white/10 rounded-2xl p-5 bg-gradient-to-br from-gray-900/90 to-black/80 backdrop-blur-sm shadow-xl">
+    <div className="border border-white/10 rounded-2xl p-5 bg-linear-to-br from-gray-900/90 to-black/80 backdrop-blur-xs shadow-xl">
       <div className="mb-3">
         <h3 className="text-sm font-bold tracking-wide text-gray-200">{title}</h3>
         {subtitle && <p className="text-[11px] text-gray-500 mt-0.5">{subtitle}</p>}
@@ -193,7 +193,7 @@ export function ChartCard({ title, subtitle, children }) {
 
 export function Section({ title, children }) {
   return (
-    <div className="border border-white/10 p-6 rounded-2xl bg-gradient-to-br from-gray-900/90 to-black/80 backdrop-blur-sm shadow-xl">
+    <div className="border border-white/10 p-6 rounded-2xl bg-linear-to-br from-gray-900/90 to-black/80 backdrop-blur-xs shadow-xl">
       <h3 className="font-bold text-gray-200 mb-5 text-base border-b border-white/10 pb-3 tracking-wide">
         {title}
       </h3>

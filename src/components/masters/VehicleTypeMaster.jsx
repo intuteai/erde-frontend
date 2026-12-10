@@ -184,11 +184,11 @@ export default function VehicleTypeMaster() {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-gray-900 via-gray-900 to-black text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-linear-to-b from-gray-900 via-gray-900 to-black text-white overflow-x-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-10 space-y-8">
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
+          <h1 className="text-5xl font-bold bg-linear-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
             Vehicle Type Master
           </h1>
           <p className="mt-2 text-orange-300">Manage electric vehicle models and specifications</p>
@@ -203,7 +203,7 @@ export default function VehicleTypeMaster() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search vehicle types..."
-                className="w-full pl-12 pr-4 py-3 rounded-xl bg-black/40 border border-orange-500/30 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500/50 transition"
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-black/40 border border-orange-500/30 text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-orange-500/50 transition"
               />
             </div>
           </div>
@@ -216,7 +216,7 @@ export default function VehicleTypeMaster() {
             </button>
             <button
               onClick={startAdd}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold flex items-center gap-2 hover:opacity-90 transition"
+              className="px-6 py-3 rounded-xl bg-linear-to-r from-orange-500 to-red-500 font-bold flex items-center gap-2 hover:opacity-90 transition"
             >
               <Plus className="w-5 h-5" /> Add Type
             </button>
@@ -232,7 +232,7 @@ export default function VehicleTypeMaster() {
 
         {error && !loading && (
           <div className="p-5 bg-red-900/50 border border-red-500 rounded-xl flex items-center gap-3">
-            <AlertCircle className="w-6 h-6 flex-shrink-0" />
+            <AlertCircle className="w-6 h-6 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -289,14 +289,14 @@ export default function VehicleTypeMaster() {
                           <div className="flex gap-2">
                             <button
                               onClick={() => startEdit(r)}
-                              className="p-2 hover:bg-orange-500/20 rounded transition"
+                              className="p-2 hover:bg-orange-500/20 rounded-sm transition"
                               title="Edit"
                             >
                               <Pencil className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => askDelete(r.vtype_id)}
-                              className="p-2 hover:bg-red-500/20 rounded transition"
+                              className="p-2 hover:bg-red-500/20 rounded-sm transition"
                               title="Delete"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -379,7 +379,7 @@ export default function VehicleTypeMaster() {
                 </button>
                 <button
                   onClick={saveEdit}
-                  className="px-8 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold hover:opacity-90 transition"
+                  className="px-8 py-3 rounded-xl bg-linear-to-r from-orange-500 to-red-500 font-bold hover:opacity-90 transition"
                 >
                   {editing.vtype_id ? "Update" : "Create"}
                 </button>

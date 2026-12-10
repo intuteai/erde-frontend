@@ -89,7 +89,7 @@ function ProtectedLayout({ children, requiredRole, user, onLogout }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#0b0f17]">
       <Header user={user} onLogout={onLogout} />
-      <main className="flex-grow">{children}</main>
+      <main className="grow">{children}</main>
       <FooterFixed />
     </div>
   );

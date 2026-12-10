@@ -257,7 +257,7 @@ function ChartCard({ cfg, data, isLive, isStale }) {
       <div className="relative p-5">
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-start gap-3">
-            <div className="mt-1 relative flex-shrink-0">
+            <div className="mt-1 relative shrink-0">
               <div
                 className="w-2.5 h-2.5 rounded-full"
                 style={{
@@ -382,7 +382,7 @@ function ChartCard({ cfg, data, isLive, isStale }) {
           )}
         </div>
 
-        <div className="flex justify-between items-center mt-3 pt-3 border-t border-white/[0.04]">
+        <div className="flex justify-between items-center mt-3 pt-3 border-t border-white/4">
           <span className="text-[9px] text-gray-700 font-mono tracking-widest uppercase">
             5 min window · 2 s interval
           </span>
@@ -660,7 +660,7 @@ function ActivityTimeline({ vehicleId }) {
       }}
     >
       {/* ── Header ── */}
-      <div className="px-6 pt-5 pb-4 border-b border-white/[0.04]">
+      <div className="px-6 pt-5 pb-4 border-b border-white/4">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <h2 className="text-base font-bold text-gray-100 tracking-wide">Daily Activity</h2>
@@ -712,7 +712,7 @@ function ActivityTimeline({ vehicleId }) {
               value={selectedDate}
               max={todayIST}
               onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
-              className="px-2 py-1.5 rounded-lg bg-gray-800/50 border border-gray-700/50 text-gray-400 text-xs focus:outline-none focus:border-orange-500/50 transition"
+              className="px-2 py-1.5 rounded-lg bg-gray-800/50 border border-gray-700/50 text-gray-400 text-xs focus:outline-hidden focus:border-orange-500/50 transition"
             />
           </div>
         </div>
@@ -802,7 +802,7 @@ function ActivityTimeline({ vehicleId }) {
 
             {/* 288-bucket strip */}
             <div className="relative">
-              <div className="flex gap-[1px] h-10 rounded-lg overflow-hidden">
+              <div className="flex gap-px h-10 rounded-lg overflow-hidden">
                 {slots.map((slot) => {
                   const color     = stateColor(slot.state);
                   const isHovered = hoveredIdx === slot.index;
@@ -846,7 +846,7 @@ function ActivityTimeline({ vehicleId }) {
                 { color: "#374151",         label: "Offline / Unknown" },
               ].map(({ color, label }) => (
                 <div key={label} className="flex items-center gap-1.5">
-                  <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ background: color }} />
+                  <div className="w-3 h-3 rounded-xs shrink-0" style={{ background: color }} />
                   <span className="text-[10px] text-gray-600">{label}</span>
                 </div>
               ))}
@@ -874,9 +874,9 @@ function ActivityTimeline({ vehicleId }) {
                         className="flex items-center gap-3 rounded-lg px-3 py-2"
                         style={{ background: color + "08", border: `1px solid ${color}18` }}
                       >
-                        <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: color }} />
+                        <div className="w-2 h-2 rounded-full shrink-0" style={{ background: color }} />
 
-                        <span className="text-xs font-mono text-gray-400 flex-shrink-0">
+                        <span className="text-xs font-mono text-gray-400 shrink-0">
                           {session.startLabel} → {endLabel}
                         </span>
 
@@ -1073,7 +1073,7 @@ export default function LiveCharts() {
 
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-center bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-5">
+        <h1 className="text-2xl font-bold text-center bg-linear-to-r from-orange-400 via-orange-500 to-amber-500 bg-clip-text text-transparent mb-5">
           Live Performance Charts
         </h1>
 
@@ -1110,11 +1110,11 @@ export default function LiveCharts() {
         )}
 
         <div className="flex items-center gap-3 mt-5">
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-orange-500/15 to-transparent" />
+          <div className="flex-1 h-px bg-linear-to-r from-transparent via-orange-500/15 to-transparent" />
           <span className="text-[10px] font-mono tracking-widest text-gray-700 uppercase">
             {isStaleSession ? "Last session · 5 min window" : "5-min rolling window · 2 s"} · {dataPoints.length} pts
           </span>
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-orange-500/15 to-transparent" />
+          <div className="flex-1 h-px bg-linear-to-r from-transparent via-orange-500/15 to-transparent" />
         </div>
       </div>
 
@@ -1134,9 +1134,9 @@ export default function LiveCharts() {
       {/* Daily Activity */}
       <div className="mt-10">
         <div className="flex items-center gap-3 mb-4">
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-orange-500/15 to-transparent" />
+          <div className="flex-1 h-px bg-linear-to-r from-transparent via-orange-500/15 to-transparent" />
           <span className="text-[10px] font-mono tracking-widest text-gray-700 uppercase">Daily Activity</span>
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-orange-500/15 to-transparent" />
+          <div className="flex-1 h-px bg-linear-to-r from-transparent via-orange-500/15 to-transparent" />
         </div>
         <ActivityTimeline vehicleId={id} />
       </div>

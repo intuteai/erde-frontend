@@ -87,7 +87,7 @@ export default function LoginModal({ onClose, onAuth, serverUnreachable }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black relative overflow-hidden flex items-center justify-center p-6">
+    <div className="min-h-screen bg-linear-to-br from-gray-900 via-gray-800 to-black relative overflow-hidden flex items-center justify-center p-6">
       <div className="absolute inset-0 opacity-10">
         <div
           className="absolute inset-0"
@@ -104,7 +104,7 @@ export default function LoginModal({ onClose, onAuth, serverUnreachable }) {
 
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full border-2 border-orange-500/20 animate-spin-slow" />
-        <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-gradient-to-tr from-orange-500/10 to-red-500/10 animate-pulse-slow" />
+        <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-linear-to-tr from-orange-500/10 to-red-500/10 animate-pulse-slow" />
       </div>
 
       <style jsx>{`
@@ -142,11 +142,11 @@ export default function LoginModal({ onClose, onAuth, serverUnreachable }) {
       `}</style>
 
       <div className="relative w-full max-w-md ">
-        <div className="relative bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-3xl border-2 border-orange-500/30 shadow-2xl overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500" />
+        <div className="relative bg-linear-to-br from-gray-800 via-gray-700 to-gray-900 rounded-3xl border-2 border-orange-500/30 shadow-2xl overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-2 bg-linear-to-r from-orange-500 via-red-500 to-orange-500" />
 
           {loading && (
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center rounded-3xl z-50">
+            <div className="absolute inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center rounded-3xl z-50">
               <div className="flex flex-col items-center space-y-4">
                 <div className="w-12 h-12 border-4 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
                 <span className="text-white font-medium text-lg">
@@ -228,7 +228,7 @@ export default function LoginModal({ onClose, onAuth, serverUnreachable }) {
             <button
               onClick={handleLogin}
               disabled={loading}
-              className="w-full py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold rounded-xl hover:from-orange-600 hover:to-red-600 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-4 bg-linear-to-r from-orange-500 to-red-500 text-white font-bold rounded-xl hover:from-orange-600 hover:to-red-600 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
               <LogIn className="w-5 h-5" />
               {loading ? "Logging in..." : "Login"}

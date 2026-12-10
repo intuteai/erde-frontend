@@ -506,10 +506,10 @@ export default function VehicleMaster() {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-gray-900 via-gray-900 to-black overflow-x-hidden text-white">
+    <div className="relative min-h-screen bg-linear-to-b from-gray-900 via-gray-900 to-black overflow-x-hidden text-white">
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-10 space-y-8">
         <div className="text-center">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
+          <h1 className="text-5xl font-bold bg-linear-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
             Vehicle Master Database
           </h1>
           <p className="text-orange-300">Full EV configuration registry</p>
@@ -523,7 +523,7 @@ export default function VehicleMaster() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search fleet..."
-                className="w-full pl-12 pr-4 py-3 rounded-xl bg-black/40 border border-orange-500/30 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500/30 transition"
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-black/40 border border-orange-500/30 text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-orange-500/30 transition"
               />
             </div>
           </div>
@@ -536,7 +536,7 @@ export default function VehicleMaster() {
             </button>
             <button
               onClick={openNew}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-linear-to-r from-orange-500 to-red-500 font-bold flex items-center gap-2"
             >
               <Plus className="w-5 h-5" /> Add Vehicle
             </button>
@@ -589,7 +589,7 @@ export default function VehicleMaster() {
                   <td className="px-4 py-3 font-bold">{r.vehicle_reg_no}</td>
                   <td className="px-4 py-3">{r.company_name}</td>
                   <td className="px-4 py-3">
-                    <span className="px-2 py-1 rounded bg-orange-500/20 text-orange-300 text-xs font-medium">
+                    <span className="px-2 py-1 rounded-sm bg-orange-500/20 text-orange-300 text-xs font-medium">
                       {r.vehicle_make} {r.vehicle_model}
                     </span>
                   </td>
@@ -605,13 +605,13 @@ export default function VehicleMaster() {
                   <td className="px-4 py-3">
                     <button
                       onClick={() => openEdit(r)}
-                      className="p-2 hover:bg-orange-500/20 rounded"
+                      className="p-2 hover:bg-orange-500/20 rounded-sm"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => removeRow(r.vehicle_master_id)}
-                      className="p-2 hover:bg-red-500/20 rounded ml-2"
+                      className="p-2 hover:bg-red-500/20 rounded-sm ml-2"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -933,7 +933,7 @@ export default function VehicleMaster() {
                   </button>
                   <button
                     onClick={saveForm}
-                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold"
+                    className="px-6 py-3 rounded-xl bg-linear-to-r from-orange-500 to-red-500 font-bold"
                   >
                     Save Vehicle
                   </button>

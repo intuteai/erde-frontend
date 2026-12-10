@@ -118,7 +118,7 @@ export default function VehicleDetails() {
       onChange={handleVehicleSelect}
       disabled={navList.length === 0}
       aria-label="Jump to vehicle"
-      className={`px-3 py-1.5 rounded-lg border border-orange-500/30 text-orange-200 bg-black/40 hover:bg-orange-500/10 transition text-sm font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/50 disabled:opacity-30 disabled:cursor-not-allowed ${className}`}
+      className={`px-3 py-1.5 rounded-lg border border-orange-500/30 text-orange-200 bg-black/40 hover:bg-orange-500/10 transition text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-orange-500/50 disabled:opacity-30 disabled:cursor-not-allowed ${className}`}
     >
       {navList.map((v) => (
         <option key={v.id} value={String(v.id)} className="bg-gray-900 text-orange-200">
@@ -131,11 +131,11 @@ export default function VehicleDetails() {
   /* ========================= CUSTOMER VIEW ========================= */
   if (isCustomer) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-900 to-black text-white">
+      <div className="min-h-screen bg-linear-to-b from-gray-900 via-gray-900 to-black text-white">
         <div className="px-6 pt-10 pb-6 border-b border-orange-500/20">
           <div className="max-w-6xl mx-auto flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 via-red-400 to-orange-300 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold bg-linear-to-r from-orange-400 via-red-400 to-orange-300 bg-clip-text text-transparent">
                 {vehicle.company_name || vehicle.customer || "My Vehicle"}
               </h1>
               <p className="mt-2 text-lg text-orange-200/90">
@@ -170,12 +170,12 @@ export default function VehicleDetails() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-900 to-black text-white">
+    <div className="min-h-screen bg-linear-to-b from-gray-900 via-gray-900 to-black text-white">
       {/* ===== HEADER ===== */}
       <div className="px-6 pt-10 pb-6 border-b border-orange-500/20">
         <div className="max-w-6xl mx-auto flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 via-red-400 to-orange-300 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold bg-linear-to-r from-orange-400 via-red-400 to-orange-300 bg-clip-text text-transparent">
               {vehicle.company_name || vehicle.customer || "Vehicle Details"}
             </h1>
             <p className="mt-2 text-lg text-orange-200/90">
@@ -188,7 +188,7 @@ export default function VehicleDetails() {
       </div>
 
       {/* ===== STICKY TABS ===== */}
-      <div className="sticky top-[73px] z-10 bg-gradient-to-b from-gray-900 to-gray-900/95 backdrop-blur-sm border-b border-orange-500/20 shadow-lg">
+      <div className="sticky top-[73px] z-10 bg-linear-to-b from-gray-900 to-gray-900/95 backdrop-blur-xs border-b border-orange-500/20 shadow-lg">
         <div className="px-6 py-4">
           <div className="max-w-6xl mx-auto flex flex-wrap gap-3">
             {tabs.map((tab) => (

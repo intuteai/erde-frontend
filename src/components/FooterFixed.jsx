@@ -3,7 +3,7 @@ import intuteLogo from "../assets/Intute.png";
 
 function FooterFixed() {
   return (
-    <footer className="bg-gradient-to-r from-gray-900 via-gray-800 to-black border-t border-orange-500/30 text-gray-300 text-sm py-6 mt-auto">
+    <footer className="bg-linear-to-r from-gray-900 via-gray-800 to-black border-t border-orange-500/30 text-gray-300 text-sm py-6 mt-auto">
       <div className="container mx-auto flex justify-center items-center space-x-3">
         <img
           src={intuteLogo}

@@ -10,7 +10,6 @@ import {
 } from "../lib/vehicleMarkerElement";
 import { smoothMarkerMove } from "../lib/smoothMarkerMove";
 import { useEventSourceWithBackoff } from "../lib/useEventSourceWithBackoff";
-import "../lib/mapLibreOverrides.css";
 
 // `??` (not `||`): production sets VITE_API_URL="" deliberately (same-origin)
 // so the build never bakes in a dev-only localhost URL — an empty string
@@ -403,7 +402,7 @@ export default function FleetMap() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setStyleMode(styleMode === "map" ? "satellite" : "map")}
-              className="flex items-center gap-2 text-gray-300 hover:text-white rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              className="flex items-center gap-2 text-gray-300 hover:text-white rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500"
               title={styleMode === "map" ? "Switch to satellite" : "Switch to map"}
               aria-label={styleMode === "map" ? "Switch to satellite" : "Switch to map"}
             >
@@ -411,7 +410,7 @@ export default function FleetMap() {
             </button>
             <button
               onClick={toggleFullscreen}
-              className="flex items-center gap-2 text-gray-300 hover:text-white rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              className="flex items-center gap-2 text-gray-300 hover:text-white rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500"
               title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
               aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
             >
@@ -430,7 +429,7 @@ export default function FleetMap() {
         <div id="fleet-map" className="absolute inset-0" />
 
         {mapFailed && (
-          <div className="absolute inset-0 flex items-center justify-center z-[1000] bg-gray-900/95">
+          <div className="absolute inset-0 flex items-center justify-center z-1000 bg-gray-900/95">
             <div className="text-center px-6 py-5 max-w-xs">
               <p className="text-gray-200 font-semibold mb-1">Map unavailable</p>
               <p className="text-gray-400 text-sm">Having trouble loading the map. Retrying…</p>
@@ -439,7 +438,7 @@ export default function FleetMap() {
         )}
 
         {loading && !mapFailed && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1000]">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-1000">
             <div className="flex items-center gap-3 bg-gray-900/90 text-gray-300 px-4 py-2 rounded-lg text-sm">
               <div className="w-4 h-4 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
               Loading vehicles…
@@ -448,7 +447,7 @@ export default function FleetMap() {
         )}
 
         {!loading && !error && !mapFailed && vehicleCount === 0 && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1000]">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-1000">
             <span className="bg-gray-900/90 text-gray-300 px-4 py-2 rounded-lg text-sm">
               No live vehicle locations available
             </span>
@@ -463,12 +462,12 @@ export default function FleetMap() {
           // resolves, so without this the badge would show the STALE previous
           // count next to the "Loading vehicles…" spinner, actively wrong
           // rather than just not-yet-loaded.
-          <div className="absolute top-3 right-3 z-[1000] bg-gray-900/90 backdrop-blur-sm rounded-full px-3 py-1.5 text-xs text-gray-200 shadow-lg">
+          <div className="absolute top-3 right-3 z-1000 bg-gray-900/90 backdrop-blur-xs rounded-full px-3 py-1.5 text-xs text-gray-200 shadow-lg">
             {vehicleCount} vehicle{vehicleCount === 1 ? "" : "s"}
           </div>
         )}
 
-        <div className="absolute bottom-4 left-4 z-[1000] bg-gray-900/90 backdrop-blur-sm rounded-lg px-3 py-2 text-xs space-y-1">
+        <div className="absolute bottom-4 left-4 z-1000 bg-gray-900/90 backdrop-blur-xs rounded-lg px-3 py-2 text-xs space-y-1">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-green-500 inline-block" /> Live
           </div>
@@ -479,7 +478,7 @@ export default function FleetMap() {
 
         <button
           onClick={resetView}
-          className="absolute bottom-4 right-4 z-[1000] flex items-center gap-2 bg-gray-900/90 backdrop-blur-sm text-gray-200 hover:text-white rounded-lg px-3 py-2 text-xs font-semibold shadow-lg"
+          className="absolute bottom-4 right-4 z-1000 flex items-center gap-2 bg-gray-900/90 backdrop-blur-xs text-gray-200 hover:text-white rounded-lg px-3 py-2 text-xs font-semibold shadow-lg"
           title="Reset view to show the whole fleet"
         >
           <LocateFixed size={14} /> Reset view
