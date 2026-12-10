@@ -79,10 +79,11 @@ function ModernBatteryAnalytics() {
 
   const odo = useMemo(() => {
     if (!data.length || selectedDate)
-      return { energyUsed: null, maxCurrent: 0, maxCellTemp: 0, minCellTemp: null, maxPackTemp: 0, minPackTemp: null, maxSoc: null, minSoc: null };
+      return { energyUsed: null, maxCurrent: 0, maxCellTemp: null, minCellTemp: null, maxPackTemp: 0, minPackTemp: null, maxSoc: null, minSoc: null };
 
     const energyUsed = data.map(d => Number(d.total_kwh_consumed || 0)).reduce((a, b) => a + b, 0);
 
+    const maxCellTemps = data.map(d => d.max_cell_temp_c).filter(v => v != null).map(Number);
     const minCellTemps = data.map(d => d.min_cell_temp_c).filter(v => v != null).map(Number);
     const minPackTemps = data.map(d => d.min_pack_temp_c).filter(v => v != null).map(Number);
     const maxSocs = data.map(d => d.max_soc_percent).filter(v => v != null).map(Number);
@@ -91,7 +92,7 @@ function ModernBatteryAnalytics() {
     return {
       energyUsed: energyUsed || null,
       maxCurrent: Math.max(...data.map(d => Number(d.max_op_dc_current_a ?? 0))),
-      maxCellTemp: Math.max(...data.map(d => Number(d.max_cell_temp_c ?? 0))),
+      maxCellTemp: maxCellTemps.length ? Math.max(...maxCellTemps) : null,
       minCellTemp: minCellTemps.length ? Math.min(...minCellTemps) : null,
       maxPackTemp: Math.max(...data.map(d => Number(d.max_pack_temp_c ?? 0))),
       minPackTemp: minPackTemps.length ? Math.min(...minPackTemps) : null,
@@ -101,6 +102,14 @@ function ModernBatteryAnalytics() {
   }, [data, selectedDate]);
 
   const latestTrip = useMemo(() => (data.length ? data[0] : {}), [data]);
+
+  // Some battery types report only pack temperature, never per-cell temperature. For those,
+  // the cell temperature tiles and charts show "–" instead of zeros.
+  const hasCellTemp = useMemo(
+    () => data.some(d => d.max_cell_temp_c != null || d.min_cell_temp_c != null),
+    [data]
+  );
+  const hasHourlyCellTemp = useMemo(() => hourly.some(h => h.min_cell_temp_c != null), [hourly]);
 
   const chartData = useMemo(() => [...data].reverse(), [data]);
 
@@ -245,12 +254,16 @@ function ModernBatteryAnalytics() {
           </ChartCard>
 
           <ChartCard title="Min Cell Temperature" subtitle="Daily minimum over the last 30 days">
-            <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.min_cell_temp_c ?? 0) }))}
-              xKey="day"
-              palette={PALETTE.indigo}
-              unit="°C"
-            />
+            {hasCellTemp ? (
+              <TrendChart
+                data={chartData.map(d => ({ day: d.day, y: d.min_cell_temp_c != null ? Number(d.min_cell_temp_c) : null }))}
+                xKey="day"
+                palette={PALETTE.indigo}
+                unit="°C"
+              />
+            ) : (
+              <div className="h-48 flex items-center justify-center text-gray-500 text-2xl">–</div>
+            )}
           </ChartCard>
 
           <ChartCard title="Pack Temperature" subtitle="Daily max over the last 30 days">
@@ -295,8 +308,10 @@ function ModernBatteryAnalytics() {
           <ChartCard title="Min Cell Temperature" subtitle={`Hour by hour on ${selectedDate}`}>
             {hourlyLoading ? (
               <div className="h-48 flex items-center justify-center text-gray-500 text-sm">Loading…</div>
-            ) : (
+            ) : hasHourlyCellTemp ? (
               <TrendChart data={hourlyChartData} xKey="hour" yKey="minCellTemp" palette={PALETTE.indigo} unit="°C" />
+            ) : (
+              <div className="h-48 flex items-center justify-center text-gray-500 text-2xl">–</div>
             )}
           </ChartCard>
 
