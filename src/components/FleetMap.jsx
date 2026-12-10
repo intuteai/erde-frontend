@@ -1,7 +1,7 @@
 // src/components/FleetMap.jsx
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import { ArrowLeft, Layers, LocateFixed, Maximize2, Minimize2 } from "lucide-react";
 import { useMapLibreMap } from "../lib/useMapLibreMap";
 import {

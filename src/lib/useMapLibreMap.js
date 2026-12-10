@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+
+// MapLibre 6 runs its tile parsing in a separate worker file that it finds relative to its
+// own location. Once Vite bundles MapLibre into the app, that file is no longer next to it,
+// so point MapLibre at the copy Vite emits instead (works in dev and in production builds).
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 // MapLibre coordinate order is [lng, lat] (GeoJSON order), NOT Leaflet's
 // [lat, lng] — every caller of this hook needs to convert at the boundary.

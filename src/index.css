@@ -44,26 +44,31 @@ body,
   padding-bottom: 80px; /* adjust based on footer height */
 }
 
-/* Scrollbars in the dashboard's dark theme instead of the browser's default light grey. */
+/* Scrollbars in the dashboard's dark theme instead of the browser's default light grey.
+   Kept low-contrast on purpose so they don't pull attention from the page; they only
+   brighten a little when hovered. */
 :root {
   color-scheme: dark;
-  scrollbar-color: rgba(249, 115, 22, 0.45) #0b1120; /* thumb: muted orange, track: page navy */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.22) transparent; /* soft slate thumb, no track */
 }
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1120;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(249, 115, 22, 0.45);
+  background: rgba(148, 163, 184, 0.22);
   border-radius: 8px;
-  border: 2px solid #0b1120;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.75);
+  background: rgba(148, 163, 184, 0.4);
 }
 ::-webkit-scrollbar-corner {
-  background: #0b1120;
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
 }
