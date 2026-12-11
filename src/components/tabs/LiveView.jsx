@@ -56,6 +56,49 @@ const btmsModeLabel = (v) =>
     3: "Self Circulating Mode",
   }[v] ?? "–");
 
+// ─── Reusable sub-components ──────────────────────────────────────────────
+// Defined at module level, not inside LiveView: a component declared inside another
+// component is a brand-new type on every render, so React threw away and rebuilt every
+// box on this page each second (the 1s staleness tick re-renders it), which also wiped
+// any text a user had selected. Each of these depends only on its props.
+const HoursToHrMin = ({ hours }) => {
+  if (hours == null || hours === 0)
+    return <span className="text-orange-300 font-semibold">0 hr 0 mins</span>;
+  const totalMinutes = Math.round(hours * 60);
+  const hrs  = Math.floor(totalMinutes / 60);
+  const mins = totalMinutes % 60;
+  if (hrs === 0) return <span className="text-orange-300 font-semibold">{mins} mins</span>;
+  return <span className="text-orange-300 font-semibold">{hrs} hr{mins > 0 ? ` ${mins} mins` : ""}</span>;
+};
+
+const Val = ({ v, unit = "", fixed = 2 }) => (
+  <span className="text-orange-300 font-semibold">
+    {v == null ? "–" : `${Number(v).toFixed(fixed)}${unit}`}
+  </span>
+);
+
+const Section = ({ title, children }) => (
+  <div className="bg-gray-900/60 rounded-lg p-5 border border-orange-500/30">
+    <h3 className="text-lg font-medium text-orange-400 mb-4">{title}</h3>
+    <div className="space-y-3">{children}</div>
+  </div>
+);
+
+const Item = ({ name, value }) => (
+  <div className="flex justify-between items-center bg-gray-800/30 px-4 py-2 rounded-md">
+    <span className="text-gray-300">{name}</span>
+    <span className="text-orange-300 font-medium">{value ?? "–"}</span>
+  </div>
+);
+
+const Divider = ({ label }) => (
+  <div className="flex items-center gap-2 pt-1 pb-0.5">
+    <div className="flex-1 h-px bg-orange-500/20" />
+    {label && <span className="text-[11px] text-orange-500/60 uppercase tracking-widest">{label}</span>}
+    <div className="flex-1 h-px bg-orange-500/20" />
+  </div>
+);
+
 export default function LiveView() {
   const { id } = useParams();
   // Raw data as last received — never blanked. `live` (derived below, used
@@ -171,45 +214,6 @@ export default function LiveView() {
           hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
         })
       : "–";
-
-  // ─── Reusable sub-components ──────────────────────────────────────────────
-  const HoursToHrMin = ({ hours }) => {
-    if (hours == null || hours === 0)
-      return <span className="text-orange-300 font-semibold">0 hr 0 mins</span>;
-    const totalMinutes = Math.round(hours * 60);
-    const hrs  = Math.floor(totalMinutes / 60);
-    const mins = totalMinutes % 60;
-    if (hrs === 0) return <span className="text-orange-300 font-semibold">{mins} mins</span>;
-    return <span className="text-orange-300 font-semibold">{hrs} hr{mins > 0 ? ` ${mins} mins` : ""}</span>;
-  };
-
-  const Val = ({ v, unit = "", fixed = 2 }) => (
-    <span className="text-orange-300 font-semibold">
-      {v == null ? "–" : `${Number(v).toFixed(fixed)}${unit}`}
-    </span>
-  );
-
-  const Section = ({ title, children }) => (
-    <div className="bg-gray-900/60 rounded-lg p-5 border border-orange-500/30">
-      <h3 className="text-lg font-medium text-orange-400 mb-4">{title}</h3>
-      <div className="space-y-3">{children}</div>
-    </div>
-  );
-
-  const Item = ({ name, value }) => (
-    <div className="flex justify-between items-center bg-gray-800/30 px-4 py-2 rounded-md">
-      <span className="text-gray-300">{name}</span>
-      <span className="text-orange-300 font-medium">{value ?? "–"}</span>
-    </div>
-  );
-
-  const Divider = ({ label }) => (
-    <div className="flex items-center gap-2 pt-1 pb-0.5">
-      <div className="flex-1 h-px bg-orange-500/20" />
-      {label && <span className="text-[11px] text-orange-500/60 uppercase tracking-widest">{label}</span>}
-      <div className="flex-1 h-px bg-orange-500/20" />
-    </div>
-  );
 
   // ─── EVCC1 helpers ────────────────────────────────────────────────────────
   const cpStatLabel     = (v) => ({ 0:"A – Standby", 1:"B – Connected", 2:"C – Charging", 3:"D – Charging (vent)", 4:"E – No power", 5:"F – Error" }[v] ?? (v != null ? `State ${v}` : "–"));

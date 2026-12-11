@@ -162,7 +162,21 @@ export function TrendChart({
             stroke={palette.color}
             strokeWidth={2.5}
             fill={`url(#${gradId})`}
-            dot={false}
+            // Gaps (null) are not bridged. A value with no neighbour on either
+            // side would be invisible as a line, so draw it as a small dot.
+            connectNulls={false}
+            dot={(point) => {
+              const cx = point.cx, cy = point.cy, index = point.index;
+              const isolated =
+                data[index]?.[yKey] != null &&
+                data[index - 1]?.[yKey] == null &&
+                data[index + 1]?.[yKey] == null;
+              return isolated && cx != null && cy != null ? (
+                <circle key={`dot-${index}`} cx={cx} cy={cy} r={3} fill={palette.color} />
+              ) : (
+                <g key={`dot-${index}`} />
+              );
+            }}
             activeDot={{
               r: 5,
               fill: palette.color,

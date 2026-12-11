@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { TrendChart, ChartCard, Section, Stat, PALETTE } from "./analyticsChartKit";
+import { calendarSeries, latestRowWith, shortDay } from "./analyticsDays";
 
 // Vehicle #1 (EE-R-DC-CETL90-L1) is the oldest unit on the fleet and keeps
 // its original Motor Analytics layout — every other vehicle gets the
@@ -14,6 +15,8 @@ export default function MotorAnalytics() {
 }
 
 /* ========================= MODERN MOTOR ANALYTICS ========================= */
+const MOTOR_FIELDS = ["max_op_power_kw", "max_op_torque_nm", "max_op_current_a", "max_motor_temp_c", "max_motor_speed_rpm"];
+
 function ModernMotorAnalytics() {
   const { id } = useParams();
 
@@ -94,9 +97,12 @@ function ModernMotorAnalytics() {
     };
   }, [data, selectedDate]);
 
-  const latestTrip = useMemo(() => (data.length ? data[0] : {}), [data]);
-
-  const chartData = useMemo(() => [...data].reverse(), [data]);
+  // In the 30-day view: the most recent day the motor actually ran (a charging-only day has a
+  // row with every motor value empty). In the single-date view: that date's row.
+  const latestTrip = useMemo(
+    () => (selectedDate ? data[0] : latestRowWith(data, MOTOR_FIELDS)) || {},
+    [data, selectedDate]
+  );
 
   const hourlyChartData = useMemo(() => {
     // Fill every hour 0-23 so the x-axis is a complete day even when some
@@ -156,7 +162,7 @@ function ModernMotorAnalytics() {
             <Stat label="Max Motor Speed" value={odo.maxRpm} unit="RPM" palette={PALETTE.cyan} />
           </Section>
 
-          <Section title="Last Day">
+          <Section title={latestTrip.day ? `Latest Day · ${shortDay(latestTrip.day)}` : "Latest Day"}>
             <Stat label="Max Output Power" value={latestTrip.max_op_power_kw} unit="kW" palette={PALETTE.orange} />
             <Stat label="Max Output Torque" value={latestTrip.max_op_torque_nm} unit="Nm" palette={PALETTE.purple} />
             <Stat label="Max AC Current" value={latestTrip.max_op_current_a} unit="A" palette={PALETTE.sky} />
@@ -174,7 +180,7 @@ function ModernMotorAnalytics() {
 
       {selectedDate && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Section title={`Trip on ${selectedDate}`}>
+          <Section title={shortDay(selectedDate, { year: true })}>
             <Stat label="Max Output Power" value={latestTrip.max_op_power_kw} unit="kW" palette={PALETTE.orange} />
             <Stat label="Max Output Torque" value={latestTrip.max_op_torque_nm} unit="Nm" palette={PALETTE.purple} />
             <Stat label="Max AC Current" value={latestTrip.max_op_current_a} unit="A" palette={PALETTE.sky} />
@@ -195,7 +201,7 @@ function ModernMotorAnalytics() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <ChartCard title="Max Output Power" subtitle="Daily peak over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.max_op_power_kw ?? 0) }))}
+              data={calendarSeries(data, d => d.max_op_power_kw)}
               xKey="day"
               palette={PALETTE.orange}
               unit="kW"
@@ -204,7 +210,7 @@ function ModernMotorAnalytics() {
 
           <ChartCard title="Max Output Torque" subtitle="Daily peak over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.max_op_torque_nm ?? 0) }))}
+              data={calendarSeries(data, d => d.max_op_torque_nm)}
               xKey="day"
               palette={PALETTE.purple}
               unit="Nm"
@@ -213,7 +219,7 @@ function ModernMotorAnalytics() {
 
           <ChartCard title="Max AC Current" subtitle="Daily peak over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.max_op_current_a ?? 0) }))}
+              data={calendarSeries(data, d => d.max_op_current_a)}
               xKey="day"
               palette={PALETTE.sky}
               unit="A"
@@ -222,7 +228,7 @@ function ModernMotorAnalytics() {
 
           <ChartCard title="Max Motor Temperature" subtitle="Daily peak over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.max_motor_temp_c ?? 0) }))}
+              data={calendarSeries(data, d => d.max_motor_temp_c)}
               xKey="day"
               palette={PALETTE.rose}
               unit="°C"
@@ -317,10 +323,10 @@ function LegacyMotorAnalytics() {
     };
   }, [data, selectedDate]);
 
-  const latestTrip = useMemo(() => {
-    if (!data.length) return {};
-    return data[0];
-  }, [data]);
+  const latestTrip = useMemo(
+    () => (selectedDate ? data[0] : latestRowWith(data, MOTOR_FIELDS)) || {},
+    [data, selectedDate]
+  );
 
   const chartData = useMemo(() => [...data].reverse(), [data]);
 
@@ -381,7 +387,7 @@ function LegacyMotorAnalytics() {
             <LegacyStat label="Max Motor Speed" value={odo.maxRpm} unit="RPM" />
           </LegacySection>
 
-          <LegacySection title="Last Day">
+          <LegacySection title={latestTrip.day ? `Latest Day · ${shortDay(latestTrip.day)}` : "Latest Day"}>
             <LegacyStat
               label="Max Output Power"
               value={latestTrip.max_op_power_kw ?? latestTrip.max_op_power_last_trip ?? 0}
@@ -452,7 +458,7 @@ function LegacyMotorAnalytics() {
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <LegacySection title={`Trip on ${selectedDate}`}>
+              <LegacySection title={shortDay(selectedDate, { year: true })}>
                 <LegacyStat
                   label="Max Output Power"
                   value={latestTrip.max_op_power_kw ?? latestTrip.max_op_power_last_trip ?? 0}

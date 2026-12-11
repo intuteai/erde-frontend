@@ -112,13 +112,16 @@ export default function VehicleDetails() {
     goToVehicle(target);
   };
 
-  const VehicleSelect = ({ className = "" }) => (
+  // A plain element, not a component defined inside this one: a nested component is a
+  // new type on every render, so React rebuilt the <select> each time (closing it if it
+  // was open). It reads this page's state, so it stays here as JSX instead of moving out.
+  const vehicleSelect = (
     <select
       value={urlId ?? ""}
       onChange={handleVehicleSelect}
       disabled={navList.length === 0}
       aria-label="Jump to vehicle"
-      className={`px-3 py-1.5 rounded-lg border border-orange-500/30 text-orange-200 bg-black/40 hover:bg-orange-500/10 transition text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-orange-500/50 disabled:opacity-30 disabled:cursor-not-allowed ${className}`}
+      className={`px-3 py-1.5 rounded-lg border border-orange-500/30 text-orange-200 bg-black/40 hover:bg-orange-500/10 transition text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-orange-500/50 disabled:opacity-30 disabled:cursor-not-allowed`}
     >
       {navList.map((v) => (
         <option key={v.id} value={String(v.id)} className="bg-gray-900 text-orange-200">
@@ -146,7 +149,7 @@ export default function VehicleDetails() {
                 Live Vehicle Monitoring
               </p>
             </div>
-            <VehicleSelect />
+            {vehicleSelect}
           </div>
         </div>
         <div className="px-6 py-10">
@@ -183,7 +186,7 @@ export default function VehicleDetails() {
               {vehicle.vehicle_reg_no || vehicle.vehicleNo}
             </p>
           </div>
-          <VehicleSelect />
+          {vehicleSelect}
         </div>
       </div>
 

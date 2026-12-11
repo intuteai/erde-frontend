@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { TrendChart, ChartCard, Section, Stat, PALETTE } from "./analyticsChartKit";
+import { calendarSeries, latestRowWith, shortDay } from "./analyticsDays";
 
 // Vehicle #1 (EE-R-DC-CETL90-L1) keeps its original Battery Analytics
 // layout — every other vehicle gets the redesigned version below. See
@@ -14,6 +15,8 @@ export default function BatteryAnalytics() {
 }
 
 /* ========================= MODERN BATTERY ANALYTICS ========================= */
+const BATTERY_FIELDS = ["total_kwh_consumed", "max_op_dc_current_a", "max_soc_percent", "min_soc_percent", "max_pack_temp_c", "min_pack_temp_c", "max_cell_temp_c", "min_cell_temp_c"];
+
 function ModernBatteryAnalytics() {
   const { id } = useParams();
 
@@ -101,7 +104,12 @@ function ModernBatteryAnalytics() {
     };
   }, [data, selectedDate]);
 
-  const latestTrip = useMemo(() => (data.length ? data[0] : {}), [data]);
+  // In the 30-day view: the most recent day with battery data (charging counts). In the
+  // single-date view: that date's row.
+  const latestTrip = useMemo(
+    () => (selectedDate ? data[0] : latestRowWith(data, BATTERY_FIELDS)) || {},
+    [data, selectedDate]
+  );
 
   // Some battery types report only pack temperature, never per-cell temperature. For those,
   // the cell temperature tiles and charts show "–" instead of zeros.
@@ -111,7 +119,6 @@ function ModernBatteryAnalytics() {
   );
   const hasHourlyCellTemp = useMemo(() => hourly.some(h => h.min_cell_temp_c != null), [hourly]);
 
-  const chartData = useMemo(() => [...data].reverse(), [data]);
 
   const hourlyChartData = useMemo(() => {
     const byHour = new Map(hourly.map(h => [Number(h.hour), h]));
@@ -175,7 +182,7 @@ function ModernBatteryAnalytics() {
             <Stat label="Min Pack Temperature" value={odo.minPackTemp} unit="°C" palette={PALETTE.indigo} />
           </Section>
 
-          <Section title="Latest Day">
+          <Section title={latestTrip.day ? `Latest Day · ${shortDay(latestTrip.day)}` : "Latest Day"}>
             <Stat label="Energy Used" value={latestTrip.total_kwh_consumed} unit="kWh" palette={PALETTE.amber} />
             <Stat label="Max DC Current" value={latestTrip.max_op_dc_current_a} unit="A" palette={PALETTE.sky} />
             <Stat label="Max SOC" value={latestTrip.max_soc_percent} unit="%" palette={PALETTE.emerald} />
@@ -196,7 +203,7 @@ function ModernBatteryAnalytics() {
 
       {selectedDate && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Section title={`Data on ${selectedDate}`}>
+          <Section title={shortDay(selectedDate, { year: true })}>
             <Stat label="Energy Used" value={latestTrip.total_kwh_consumed} unit="kWh" palette={PALETTE.amber} />
             <Stat label="Max DC Current" value={latestTrip.max_op_dc_current_a} unit="A" palette={PALETTE.sky} />
             <Stat label="Max SOC" value={latestTrip.max_soc_percent} unit="%" palette={PALETTE.emerald} />
@@ -219,7 +226,7 @@ function ModernBatteryAnalytics() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <ChartCard title="Energy Consumption" subtitle="Daily total over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.total_kwh_consumed ?? 0) }))}
+              data={calendarSeries(data, d => d.total_kwh_consumed)}
               xKey="day"
               palette={PALETTE.amber}
               unit="kWh"
@@ -228,7 +235,7 @@ function ModernBatteryAnalytics() {
 
           <ChartCard title="Max DC Current" subtitle="Daily peak over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.max_op_dc_current_a ?? 0) }))}
+              data={calendarSeries(data, d => d.max_op_dc_current_a)}
               xKey="day"
               palette={PALETTE.sky}
               unit="A"
@@ -237,7 +244,7 @@ function ModernBatteryAnalytics() {
 
           <ChartCard title="Maximum SOC" subtitle="Daily max over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.max_soc_percent ?? 0) }))}
+              data={calendarSeries(data, d => d.max_soc_percent)}
               xKey="day"
               palette={PALETTE.emerald}
               unit="%"
@@ -246,7 +253,7 @@ function ModernBatteryAnalytics() {
 
           <ChartCard title="Minimum SOC" subtitle="Daily minimum over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.min_soc_percent ?? 0) }))}
+              data={calendarSeries(data, d => d.min_soc_percent)}
               xKey="day"
               palette={PALETTE.emerald}
               unit="%"
@@ -256,7 +263,7 @@ function ModernBatteryAnalytics() {
           <ChartCard title="Min Cell Temperature" subtitle="Daily minimum over the last 30 days">
             {hasCellTemp ? (
               <TrendChart
-                data={chartData.map(d => ({ day: d.day, y: d.min_cell_temp_c != null ? Number(d.min_cell_temp_c) : null }))}
+                data={calendarSeries(data, d => d.min_cell_temp_c)}
                 xKey="day"
                 palette={PALETTE.indigo}
                 unit="°C"
@@ -268,7 +275,7 @@ function ModernBatteryAnalytics() {
 
           <ChartCard title="Pack Temperature" subtitle="Daily max over the last 30 days">
             <TrendChart
-              data={chartData.map(d => ({ day: d.day, y: Number(d.max_pack_temp_c ?? 0) }))}
+              data={calendarSeries(data, d => d.max_pack_temp_c)}
               xKey="day"
               palette={PALETTE.rose}
               unit="°C"
@@ -384,12 +391,13 @@ function LegacyBatteryAnalytics() {
     };
   }, [data, selectedDate]);
 
-  const latestTrip = useMemo(() => {
-    if (!data.length) return {};
-    return data[0];
-  }, [data]);
+  const latestTrip = useMemo(
+    () => (selectedDate ? data[0] : latestRowWith(data, BATTERY_FIELDS)) || {},
+    [data, selectedDate]
+  );
 
   const chartData = useMemo(() => [...data].reverse(), [data]);
+
 
   const handleClearDate = () => setSelectedDate("");
 
@@ -440,7 +448,7 @@ function LegacyBatteryAnalytics() {
             <LegacyStat label="Avg Cell Temperature" value={odo.avgTemp} unit="°C" warn={42} danger={52} />
           </LegacySection>
 
-          <LegacySection title="Latest Day">
+          <LegacySection title={latestTrip.day ? `Latest Day · ${shortDay(latestTrip.day)}` : "Latest Day"}>
             <LegacyStat label="Energy Used" value={latestTrip.total_kwh_consumed} unit="kWh" />
             <LegacyStat
               label="Max DC Current"
@@ -515,7 +523,7 @@ function LegacyBatteryAnalytics() {
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <LegacySection title={`Data on ${selectedDate}`}>
+              <LegacySection title={shortDay(selectedDate, { year: true })}>
                 <LegacyStat label="Energy Used" value={latestTrip.total_kwh_consumed} unit="kWh" />
                 <LegacyStat
                   label="Max DC Current"
